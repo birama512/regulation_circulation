@@ -1,6 +1,7 @@
 import turtle
 t=turtle.Turtle()
 t.speed(0)
+t.hideturtle()
 def tracer(dist,angle):
     t.setheading(angle)
     t.forward(dist)
