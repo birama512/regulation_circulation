@@ -86,13 +86,15 @@ class Feu:
                 turtle.ontimer(self.changer, 11000)
         self.afficher(14.5)
         turtle.update()
+    def getetat(self):
+        return self.etat
 
-def feux_complete():
-    feu1 =Feu(100, -230, 45, "verticale", "rouge")
-    feu2 =Feu(-135, 70, 45, "verticale", "rouge")
-    feu3 =Feu(70, 90, 315, "horizontale", "orange")
-    feu4 =Feu(-230, -150, 315, "horizontale", "orange")
-    feu1.changer()
-    feu2.changer()
-    feu3.changer()
-    feu4.changer()
+
+feu1 =Feu(100, -230, 45, "verticale", "rouge")
+feu2 =Feu(-135, 70, 45, "verticale", "rouge")
+feu3 =Feu(70, 90, 315, "horizontale", "orange")
+feu4 =Feu(-230, -150, 315, "horizontale", "orange")
+feu1.changer()
+feu2.changer()
+feu3.changer()
+feu4.changer()

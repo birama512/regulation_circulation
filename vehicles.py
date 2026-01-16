@@ -1,45 +1,39 @@
 import time
 import turtle
-t=turtle.Turtle()
 turtle.tracer(0)
+screen = turtle.Screen()
+screen.addshape("images/voiturerenault.gif")
 class Voiture:
-    def __init__(self,x,y,couleur):
+    def __init__(self,x,y):
+        self.t=turtle.Turtle()
+        self.t.shape("images/voiturerenault.gif")
+        self.t.penup()
         self.x=x
         self.y=y
-        self.deplacement(couleur)
-    def deplacement(self,couleur):
-        x_pos = -650
-        while x_pos < 600:
-            self.dessiner_voiture(x_pos, -75,couleur)
-            turtle.update()
-            time.sleep(0.05)
-            x_pos += 5
-    def dessiner_voiture(self,x,y,couleur="red"):
-        t.clear()
-        t.penup()
-        t.goto(x,y)
-        t.pendown()
-        t.color(couleur)
-        t.begin_fill()
-        for i in range(2):
-            t.forward(60)
-            t.left(90)
-            t.forward(30)
-            t.left(90)
-        t.end_fill()
+        self.mobile=True
+        self.deplacer=5
+        self.t.goto(self.x,self.y)
+        self.deplacement()
+    def deplacement(self):
+        self.t.penup()
+        if self.mobile:
+            self.x=self.x+self.deplacer
+            self.t.goto(self.x,self.y)
 
-        t.penup()
-        t.goto(x + 10,y - 10)
-        t.pendown()
-        t.color("black")
-        t.begin_fill()
-        t.circle(10)
-        t.end_fill()
+    # def arreter(self, voiture_devant=None, espacement=80):
+    #     if self.x < -95:
+    #         self.mobile = False
+    #     if voiture_devant and (voiture_devant.x - self.x) < espacement:
+    #         self.mobile = False
+    #     self.mobile = True
 
-        t.penup()
-        t.goto(x + 50,y - 10)
-        t.pendown()
-        t.begin_fill()
-        t.circle(10)
-        t.end_fill()
-
+    def arreter(self,voiture_devant=None,espacement=160):
+        if self.x > -95:
+            self.mobile = True
+        else:
+            if -210-self.x <= 0:
+                self.mobile = False
+        if voiture_devant and (voiture_devant.x - self.x) < espacement:
+            self.mobile = False
+    def rouler(self):
+        self.mobile=True
