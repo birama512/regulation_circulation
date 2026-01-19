@@ -7,6 +7,9 @@ class Feu:
         self.position=position
         self.etat=etat
         self.angle=angle
+        self.durees={"vert":10000,"orange":4000,"rouge":14000}
+        self.mode_manuel=False
+        self.clignotant=False
         self.cadre()
         self.afficher(0)
 
@@ -64,26 +67,44 @@ class Feu:
                 self.cercle(self.x + 12, "green",0)
 
     def changer(self):
+        if self.mode_manuel:
+            return
         if self.position == "verticale":
+            if self.clignotant:
+                if self.etat != "orange":
+                    self.etat = "orange"
+                else:
+                    self.etat = "grey"
+                self.afficher()              # redessine le feu
+                turtle.ontimer(self.changer, 500)  # 500 ms pour clignotement rapide
+                return
             if self.etat == "rouge":
                 self.etat = "vert"
-                turtle.ontimer(self.changer, 9000)
+                turtle.ontimer(self.changer, self.durees[self.etat])
             elif self.etat == "vert":
                 self.etat = "orange"
-                turtle.ontimer(self.changer, 2000)
+                turtle.ontimer(self.changer, self.durees[self.etat])
             else:
                 self.etat = "rouge"
-                turtle.ontimer(self.changer, 11000)
+                turtle.ontimer(self.changer, self.durees[self.etat])
         else:
+            if self.clignotant:
+                if self.etat != "orange":
+                    self.etat = "orange"
+                else:
+                    self.etat = "grey"
+                self.afficher()              # redessine le feu
+                turtle.ontimer(self.changer, 500)  # 500 ms pour clignotement rapide
+                return
             if self.etat == "rouge":
                 self.etat = "vert"
-                turtle.ontimer(self.changer, 9000)
+                turtle.ontimer(self.changer, self.durees[self.etat])
             elif self.etat == "vert":
                 self.etat = "orange"
-                turtle.ontimer(self.changer, 2000)
+                turtle.ontimer(self.changer, self.durees[self.etat])
             else:
                 self.etat = "rouge"
-                turtle.ontimer(self.changer, 11000)
+                turtle.ontimer(self.changer, self.durees[self.etat])
         self.afficher(14.5)
         turtle.update()
     def getetat(self):

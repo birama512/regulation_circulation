@@ -7,11 +7,12 @@ class Voiture:
         self.t.penup()
         self.x=x
         self.y=y
+        self.x_initial=x
         self.y_initial=y
         self.position=position
         self.sens=sens
         self.mobile=True
-        self.deplacer=5
+        self.deplacer=8
         self.t.goto(self.x,self.y)
 
     def deplacement(self):
@@ -37,7 +38,7 @@ class Voiture:
     def arreter(self,voiture_devant=None,espacement=160):
         if self.position=="horizontale":
             if self.sens=="droite":
-                position_depart = -650
+                position_depart = self.x_initial
                 if self.x > -95:
                     self.mobile = True
                 else:
@@ -49,8 +50,9 @@ class Voiture:
                          self.mobile = False
                 if self.x > 700:
                     self.x = position_depart
+                    self.t.goto(self.x, self.y)
             else:
-                position_depart = 650
+                position_depart = self.x_initial
                 if self.x < 95:
                     self.mobile = True
                 else:
@@ -62,6 +64,7 @@ class Voiture:
                         self.mobile = False
                 if self.x < -700:
                     self.x = position_depart
+                    self.t.goto(self.x, self.y)
         else:
             if self.sens=="haut":
                 position_depart = self.y_initial
@@ -70,12 +73,13 @@ class Voiture:
                 else:
                     if -190 - self.y <= 0:
                         self.mobile = False
-                if voiture_devant and voiture_devant.y > self.y:
+                if voiture_devant:
                     distance = voiture_devant.y - self.y
                     if 0 < distance < espacement:
                         self.mobile = False
                 if self.y > 300:
                     self.y = position_depart
+                    self.t.goto(self.x, self.y)
             else:
                 position_depart = self.y_initial
                 if self.y > 130:
@@ -89,6 +93,7 @@ class Voiture:
                         self.mobile = False
                 if self.y < -300:
                     self.y = position_depart
+                    self.t.goto(self.x, self.y)
 
     def rouler(self):
       self.mobile=True
