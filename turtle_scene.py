@@ -93,11 +93,11 @@ def pietions(x,y,route):
 def rond_point():
     t.pensize(3)
     t.penup()
-    t.goto(-53,-25)
+    t.goto(-45,-25)
     t.pendown()
     t.color("white")
     t.begin_fill()
-    t.circle(30)
+    t.circle(20)
     t.end_fill()
 def route_complete():
     dessiner_route(30)

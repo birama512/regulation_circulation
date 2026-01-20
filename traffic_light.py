@@ -75,8 +75,8 @@ class Feu:
                     self.etat = "orange"
                 else:
                     self.etat = "grey"
-                self.afficher()              # redessine le feu
-                turtle.ontimer(self.changer, 500)  # 500 ms pour clignotement rapide
+                self.afficher()
+                turtle.ontimer(self.changer, 500)
                 return
             if self.etat == "rouge":
                 self.etat = "vert"
@@ -93,8 +93,8 @@ class Feu:
                     self.etat = "orange"
                 else:
                     self.etat = "grey"
-                self.afficher()              # redessine le feu
-                turtle.ontimer(self.changer, 500)  # 500 ms pour clignotement rapide
+                self.afficher()
+                turtle.ontimer(self.changer, 500)
                 return
             if self.etat == "rouge":
                 self.etat = "vert"

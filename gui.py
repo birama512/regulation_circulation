@@ -1,6 +1,6 @@
 import turtle
 screen = turtle.Screen()
-screen.tracer(0)
+turtle.tracer(0)
 screen.setup(600, 400)
 screen.title("Hover boutons")
 simulation_active = False

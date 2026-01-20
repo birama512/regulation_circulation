@@ -2,8 +2,7 @@ import turtle
 from vehicles import Voiture
 from turtle_scene import route_complete
 import traffic_light
-from scenarios import Scenario
-from gui import Bouton,play,scenario_actuel,scenario_manuel,scenario_normal,scenario_nuit,scenario_pointe,pause,stop,reset,feu_rouge,feu_orange,feu_vert,simulation_active,simulation_pause
+import gui
 turtle.tracer(0)
 screen = turtle.Screen()
 screen.setup(1.0, 1.0)
@@ -22,7 +21,7 @@ voiture7=Voiture(-70,250,"images/VV.gif","verticale","bas")
 voiture8=Voiture(600,20,"images/VG.gif","horizontale","gauche")
 voiture9=Voiture(-70,375,"images/VV.gif","verticale","bas")
 def fonction():
-    if simulation_active:
+    if gui.simulation_active and not gui.simulation_pause:
         if traffic_light.feu4.getetat()=="rouge":
             voiture1.arreter()
             voiture2.arreter(voiture1)
@@ -58,7 +57,7 @@ def fonction():
         voiture7.deplacement()
         voiture8.deplacement()
         voiture9.deplacement()
-    if simulation_pause:
+    elif gui.simulation_pause:
         voiture1.mobile=False
         voiture2.mobile=False
         voiture3.mobile=False
@@ -71,17 +70,16 @@ def fonction():
     turtle.update()
     turtle.ontimer(fonction,50)
 fonction()
-B1 = Bouton(-600, 275, "green", "Démarrer", "▶", 40,play)
-B2 = Bouton(-550, 290, "red", "Pause", "⏸", 22,pause)
-B3 = Bouton(-500, 290, "red", "Stop", "❌", 22,stop)
-B4 = Bouton(-450, 290, "orange", "Réinitialiser", "🔄", 30,reset)
-B5 = Bouton(-600, 218, "gray", "Normal", "N", 30,scenario_normal)
-B6 = Bouton(-550, 220, "gray", "Pointe", "P", 22,scenario_pointe)
-B7 = Bouton(-500, 220, "gray", "Nuit", "n", 22,scenario_nuit)
-B8 = Bouton(-450, 220, "gray", "Manuel", "M", 24,scenario_manuel)
-B9 = Bouton(-600, 165, "red", "feu_rouge","🔴",22,feu_rouge)
-B10= Bouton(-550, 165, "orange", "feu_orange","🟠",22,feu_orange)
-B11= Bouton(-500, 165, "green", "feu_vert","🟢",22,feu_vert)
-scenario=Scenario(scenario_actuel)
+B1 = gui.Bouton(-600, 275, "green", "Démarrer", "▶", 40,gui.play)
+B2 = gui.Bouton(-550, 290, "red", "Pause", "⏸", 22,gui.pause)
+B3 = gui.Bouton(-500, 290, "red", "Stop", "❌", 22,gui.stop)
+B4 = gui.Bouton(-450, 290, "orange", "Réinitialiser", "🔄", 30,gui.reset)
+B5 = gui.Bouton(-600, 218, "gray", "Normal", "N", 30,gui.scenario_normal)
+B6 = gui.Bouton(-550, 220, "gray", "Pointe", "P", 22,gui.scenario_pointe)
+B7 = gui.Bouton(-500, 220, "gray", "Nuit", "n", 22,gui.scenario_nuit)
+B8 = gui.Bouton(-450, 220, "gray", "Manuel", "M", 24,gui.scenario_manuel)
+B9 = gui.Bouton(-600, 165, "red", "feu_rouge","🔴",22,gui.feu_rouge)
+B10= gui.Bouton(-550, 165, "orange", "feu_orange","🟠",22,gui.feu_orange)
+B11= gui.Bouton(-500, 165, "green", "feu_vert","🟢",22,gui.feu_vert)
 turtle.update()
 turtle.done()
