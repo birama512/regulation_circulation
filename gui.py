@@ -2,8 +2,7 @@ import turtle
 screen = turtle.Screen()
 turtle.tracer(0)
 screen.setup(600, 400)
-screen.title("Hover boutons")
-simulation_active = False
+simulation_active = True
 simulation_pause = False
 scenario_actuel = "normal"
 feu_actuel = None
@@ -77,8 +76,9 @@ def play():
     afficher_infos()
 
 def pause():
-    global simulation_pause
+    global simulation_pause,simulation_active
     simulation_pause = True
+    simulation_active= True
     afficher_infos()
 
 def stop():

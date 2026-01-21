@@ -1,4 +1,5 @@
 import turtle
+import gui
 t=turtle.Turtle()
 class Feu:
     def __init__(self,x,y,angle,position,etat):
@@ -69,6 +70,9 @@ class Feu:
     def changer(self):
         if self.mode_manuel:
             return
+        if gui.simulation_active and gui.simulation_pause:
+            turtle.ontimer(self.changer,2)
+            return
         if self.position == "verticale":
             if self.clignotant:
                 if self.etat != "orange":
@@ -119,3 +123,6 @@ feu1.changer()
 feu2.changer()
 feu3.changer()
 feu4.changer()
+
+
+
