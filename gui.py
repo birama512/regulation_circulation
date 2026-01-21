@@ -1,4 +1,6 @@
 import turtle
+from database import display_logs, format_logs_for_display, reset_database, delete_database
+from logger import log_event
 screen = turtle.Screen()
 turtle.tracer(0)
 screen.setup(600, 400)
@@ -9,6 +11,9 @@ feu_actuel = None
 info = turtle.Turtle()
 info.hideturtle()
 info.penup()
+logs_display = turtle.Turtle()
+logs_display.hideturtle()
+logs_display.penup()
 boutons=[]
 class Bouton:
     def __init__(self, x, y, couleur, msg, symbole, taille,action):
@@ -73,44 +78,52 @@ def play():
     global simulation_active, simulation_pause
     simulation_active = True
     simulation_pause = False
+    log_event("simulation", "play")
     afficher_infos()
 
 def pause():
     global simulation_pause,simulation_active
     simulation_pause = True
     simulation_active= True
+    log_event("simulation", "pause")
     afficher_infos()
 
 def stop():
     global simulation_active
     simulation_active = False
+    log_event("simulation", "stop")
     afficher_infos()
 
 def reset():
     global simulation_active, simulation_pause
     simulation_active = False
     simulation_pause = False
+    log_event("simulation", "reset")
     scenario_normal()
     afficher_infos()
 
 def scenario_normal():
     global scenario_actuel
     scenario_actuel = "normal"
+    log_event("scenario", "changement", scenario="normal")
     afficher_infos()
 
 def scenario_pointe():
     global scenario_actuel
     scenario_actuel = "pointe"
+    log_event("scenario", "changement", scenario="pointe")
     afficher_infos()
 
 def scenario_nuit():
     global scenario_actuel
     scenario_actuel = "nuit"
+    log_event("scenario", "changement", scenario="nuit")
     afficher_infos()
 
 def scenario_manuel():
     global scenario_actuel
     scenario_actuel = "manuel"
+    log_event("scenario", "changement", scenario="manuel")
     afficher_infos()
 
 
@@ -132,3 +145,28 @@ def feu_vert():
         feu_actuel.afficher()
         afficher_infos()
 
+def afficher_logs_gui():
+    """Affiche les logs directement dans l'interface GUI"""
+    logs_display.clear()
+    logs_display.goto(-300, 150)
+    logs_display.color("black")
+    text = format_logs_for_display()
+    logs_display.write(text, font=("Arial", 10, "normal"))
+
+def afficher_logs_console():
+    """Affiche les logs dans la console"""
+    display_logs()
+
+def reinitialiser_base_donnees():
+    """Réinitialise la base de données"""
+    reset_database()
+    log_event("database", "reset")
+    logs_display.clear()
+    afficher_infos()
+
+def supprimer_base_donnees():
+    """Supprime complètement la base de données"""
+    delete_database()
+    log_event("database", "suppression")
+    logs_display.clear()
+    afficher_infos()

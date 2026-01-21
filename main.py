@@ -3,6 +3,13 @@ from vehicles import Voiture
 from turtle_scene import route_complete
 import traffic_light
 import gui
+from database import create_table
+from logger import log_event
+
+# Initialiser la base de données
+create_table()
+log_event("simulation", "démarrage")
+
 turtle.tracer(0)
 screen = turtle.Screen()
 screen.setup(1.0, 1.0)
@@ -20,8 +27,37 @@ voiture6=Voiture(450,20,"images/VG.gif","horizontale","gauche")
 voiture7=Voiture(-70,250,"images/VV.gif","verticale","bas")
 voiture8=Voiture(600,20,"images/VG.gif","horizontale","gauche")
 voiture9=Voiture(-70,375,"images/VV.gif","verticale","bas")
+
+# Variables pour tracker les changements de feux
+feu_etat_precedent = {
+    "feu1": traffic_light.feu1.getetat(),
+    "feu2": traffic_light.feu2.getetat(),
+    "feu3": traffic_light.feu3.getetat(),
+    "feu4": traffic_light.feu4.getetat()
+}
+
 def fonction():
+    global feu_etat_precedent
     if gui.simulation_active and not gui.simulation_pause:
+        # Vérifier les changements de feux et les enregistrer
+        feu1_etat = traffic_light.feu1.getetat()
+        feu2_etat = traffic_light.feu2.getetat()
+        feu3_etat = traffic_light.feu3.getetat()
+        feu4_etat = traffic_light.feu4.getetat()
+        
+        if feu1_etat != feu_etat_precedent["feu1"]:
+            log_event("feu", "changement", etat_feu=feu1_etat, scenario=gui.scenario_actuel)
+            feu_etat_precedent["feu1"] = feu1_etat
+        if feu2_etat != feu_etat_precedent["feu2"]:
+            log_event("feu", "changement", etat_feu=feu2_etat, scenario=gui.scenario_actuel)
+            feu_etat_precedent["feu2"] = feu2_etat
+        if feu3_etat != feu_etat_precedent["feu3"]:
+            log_event("feu", "changement", etat_feu=feu3_etat, scenario=gui.scenario_actuel)
+            feu_etat_precedent["feu3"] = feu3_etat
+        if feu4_etat != feu_etat_precedent["feu4"]:
+            log_event("feu", "changement", etat_feu=feu4_etat, scenario=gui.scenario_actuel)
+            feu_etat_precedent["feu4"] = feu4_etat
+        
         if traffic_light.feu4.getetat()=="rouge":
             voiture1.arreter()
             voiture2.arreter(voiture1)
@@ -81,5 +117,9 @@ B8 = gui.Bouton(-450, 220, "gray", "Manuel", "M", 24,gui.scenario_manuel)
 B9 = gui.Bouton(-600, 165, "red", "feu_rouge","🔴",22,gui.feu_rouge)
 B10= gui.Bouton(-550, 165, "orange", "feu_orange","🟠",22,gui.feu_orange)
 B11= gui.Bouton(-500, 165, "green", "feu_vert","🟢",22,gui.feu_vert)
+B12= gui.Bouton(-450, 165, "blue", "Logs", "📋", 22, gui.afficher_logs_console)
+B13= gui.Bouton(-600, 110, "purple", "Affich. Logs", "📊", 20, gui.afficher_logs_gui)
+B14= gui.Bouton(-550, 110, "yellow", "Réinit. DB", "🔁", 20, gui.reinitialiser_base_donnees)
+B15= gui.Bouton(-500, 110, "darkred", "Suppr. DB", "🗑", 20, gui.supprimer_base_donnees)
 turtle.update()
 turtle.done()

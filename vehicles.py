@@ -67,7 +67,7 @@ class Voiture:
                     self.t.goto(self.x, self.y)
         else:
             if self.sens=="haut":
-                position_depart = self.y_initial
+                position_depart = self.y_initial 
                 if self.y > -95:
                     self.mobile = True
                 else:
