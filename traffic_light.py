@@ -6,11 +6,16 @@ class Feu:
         self.x=x
         self.y=y
         self.position=position
-        self.etat=etat
         self.angle=angle
         self.durees={"vert":10000,"orange":4000,"rouge":14000}
         self.mode_manuel=False
         self.clignotant=False
+        if self.position=="verticale":
+            self.etat_initial="vert"
+        else:
+            self.etat_initial="rouge"
+        self.etat=self.etat_initial
+        self.compteur = self.durees[self.etat]
         self.cadre()
         self.afficher(0)
 
@@ -68,61 +73,77 @@ class Feu:
                 self.cercle(self.x + 12, "green",0)
 
     def changer(self):
+        if gui.simulation_reset:
+            turtle.ontimer(self.changer, 100)
+            return
         if self.mode_manuel:
             return
-        if gui.simulation_active and gui.simulation_pause:
-            turtle.ontimer(self.changer,2)
+        if not gui.simulation_active:
             return
-        if self.position == "verticale":
-            if self.clignotant:
-                if self.etat != "orange":
+        if gui.simulation_active and gui.simulation_pause:
+            turtle.ontimer(self.changer, 100)
+            return
+        self.compteur -= 100
+        if self.compteur <= 0:
+            if self.position == "verticale":
+                if self.clignotant:
+                    if self.etat != "orange":
+                        self.etat = "orange"
+                    else:
+                        self.etat = "grey"
+                    self.compteur = 500
+                    self.afficher()
+                    turtle.update()
+                    turtle.ontimer(self.changer, 100)
+                    return
+                if self.etat == "rouge":
+                    self.etat = "vert"
+                elif self.etat == "vert":
                     self.etat = "orange"
                 else:
-                    self.etat = "grey"
-                self.afficher()
-                turtle.ontimer(self.changer, 500)
-                return
-            if self.etat == "rouge":
-                self.etat = "vert"
-                turtle.ontimer(self.changer, self.durees[self.etat])
-            elif self.etat == "vert":
-                self.etat = "orange"
-                turtle.ontimer(self.changer, self.durees[self.etat])
+                    self.etat = "rouge"
+                self.compteur = self.durees[self.etat]
+                self.afficher(14.5)
             else:
-                self.etat = "rouge"
-                turtle.ontimer(self.changer, self.durees[self.etat])
-        else:
-            if self.clignotant:
-                if self.etat != "orange":
+                if self.clignotant:
+                    if self.etat != "orange":
+                        self.etat = "orange"
+                    else:
+                        self.etat = "grey"
+                    self.compteur = 500
+                    self.afficher()
+                    turtle.update()
+                    turtle.ontimer(self.changer, 100)
+                    return
+                if self.etat == "rouge":
+                    self.etat = "vert"
+                elif self.etat == "vert":
                     self.etat = "orange"
                 else:
-                    self.etat = "grey"
-                self.afficher()
-                turtle.ontimer(self.changer, 500)
-                return
-            if self.etat == "rouge":
-                self.etat = "vert"
-                turtle.ontimer(self.changer, self.durees[self.etat])
-            elif self.etat == "vert":
-                self.etat = "orange"
-                turtle.ontimer(self.changer, self.durees[self.etat])
-            else:
-                self.etat = "rouge"
-                turtle.ontimer(self.changer, self.durees[self.etat])
-        self.afficher(14.5)
-        turtle.update()
+                    self.etat = "rouge"
+                self.compteur = self.durees[self.etat]
+                self.afficher(0)
+            turtle.update()
+        turtle.ontimer(self.changer, 100)
+
     def getetat(self):
         return self.etat
+    
+    def reset(self):
+        gui.simulation_reset=True
+        self.etat=self.etat_initial
+        self.compteur = self.durees[self.etat]
+        self.clignotant = False
+        self.mode_manuel = False
+        if self.position=="verticale":
+            self.afficher(14.5)
+        else:
+            self.afficher()
+        turtle.update()
+        gui.simulation_reset = False
 
 
-feu1 =Feu(100, -230, 45, "verticale", "rouge")
-feu2 =Feu(-135, 70, 45, "verticale", "rouge")
-feu3 =Feu(70, 90, 315, "horizontale", "orange")
-feu4 =Feu(-230, -150, 315, "horizontale", "orange")
-feu1.changer()
-feu2.changer()
-feu3.changer()
-feu4.changer()
+
 
 
 

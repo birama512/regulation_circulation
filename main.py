@@ -7,6 +7,14 @@ turtle.tracer(0)
 screen = turtle.Screen()
 screen.setup(1.0, 1.0)
 route_complete()
+feu1 =traffic_light.Feu(100, -230, 45, "verticale", "rouge")
+feu2 =traffic_light.Feu(-135, 70, 45, "verticale", "rouge")
+feu3 =traffic_light.Feu(70, 90, 315, "horizontale", "orange")
+feu4 =traffic_light.Feu(-230, -150, 315, "horizontale", "orange")
+feu1.changer()
+feu2.changer()
+feu3.changer()
+feu4.changer()
 screen.addshape("images/voiturerenault.gif")
 screen.addshape("images/voiture4.gif")
 screen.addshape("images/VV.gif")
@@ -20,15 +28,16 @@ voiture6=Voiture(450,20,"images/VG.gif","horizontale","gauche")
 voiture7=Voiture(-70,250,"images/VV.gif","verticale","bas")
 voiture8=Voiture(600,20,"images/VG.gif","horizontale","gauche")
 voiture9=Voiture(-70,375,"images/VV.gif","verticale","bas")
+gui.init(voiture1,voiture2,voiture3,voiture4,voiture5,voiture6,voiture7,voiture8,voiture9,feu1,feu2,feu3,feu4)
 def fonction():
     if gui.simulation_active and not gui.simulation_pause:
-        if traffic_light.feu4.getetat()=="rouge":
+        if feu4.getetat()=="rouge":
             voiture1.arreter()
             voiture2.arreter(voiture1)
         else:
             voiture1.rouler()
             voiture2.rouler()
-        if traffic_light.feu1.getetat()=="rouge":
+        if feu1.getetat()=="rouge":
             voiture3.arreter()
             voiture4.arreter(voiture3)
             voiture5.arreter(voiture4)
@@ -36,13 +45,13 @@ def fonction():
             voiture3.rouler()
             voiture4.rouler()
             voiture5.rouler()
-        if traffic_light.feu3.getetat() == "rouge":
+        if feu3.getetat() == "rouge":
             voiture6.arreter()
             voiture8.arreter(voiture6)
         else:
             voiture6.rouler()
             voiture8.rouler()
-        if traffic_light.feu2.getetat() == "rouge":
+        if feu2.getetat() == "rouge":
             voiture7.arreter()
             voiture9.arreter(voiture7)
         else:

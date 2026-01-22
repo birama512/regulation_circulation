@@ -1,15 +1,18 @@
 import turtle
+import traffic_light
 screen = turtle.Screen()
 turtle.tracer(0)
 screen.setup(600, 400)
 simulation_active = True
 simulation_pause = False
 scenario_actuel = "normal"
+simulation_reset=False
 feu_actuel = None
 info = turtle.Turtle()
 info.hideturtle()
 info.penup()
 boutons=[]
+tableau=[]
 class Bouton:
     def __init__(self, x, y, couleur, msg, symbole, taille,action):
         self.x = x
@@ -85,13 +88,32 @@ def stop():
     global simulation_active
     simulation_active = False
     afficher_infos()
+def init(*args):
+    global tableau
+    tableau=list(args)
 
 def reset():
-    global simulation_active, simulation_pause
+    global simulation_reset,simulation_active,simulation_pause
+    simulation_reset=True
     simulation_active = False
     simulation_pause = False
-    scenario_normal()
-    afficher_infos()
+    tableau[0].reset()
+    tableau[1].reset()
+    tableau[2].reset()
+    tableau[3].reset()
+    tableau[4].reset()
+    tableau[5].reset()
+    tableau[6].reset()
+    tableau[7].reset()
+    tableau[8].reset()
+    tableau[9].reset()
+    tableau[10].reset()
+    tableau[11].reset()
+    tableau[12].reset()
+    simulation_reset=False
+    simulation_active = True
+
+
 
 def scenario_normal():
     global scenario_actuel

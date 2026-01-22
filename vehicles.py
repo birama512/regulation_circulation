@@ -1,4 +1,5 @@
 import turtle
+import gui
 turtle.tracer(0)
 class Voiture:
     def __init__(self,x,y,image,position,sens):
@@ -17,6 +18,8 @@ class Voiture:
 
     def deplacement(self):
         self.t.penup()
+        if gui.simulation_reset:
+            return
         if self.mobile:
             if self.position=="horizontale":
                 if self.sens=="droite":
@@ -97,3 +100,12 @@ class Voiture:
 
     def rouler(self):
       self.mobile=True
+    
+    def reset(self):
+        self.mobile=False
+        self.x = self.x_initial
+        self.y = self.y_initial
+        self.t.penup()
+        self.t.goto(self.x, self.y)
+        self.mobile = True
+        self.rouler()
