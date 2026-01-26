@@ -73,7 +73,28 @@ class Feu:
                 self.cercle(self.x + 12, "green",0)
 
     def changer(self):
+        if gui.manuel_vertical_vert and self.position == "verticale":
+            turtle.ontimer(self.changer,100)
+            return
+        if gui.manuel_horizontale_vert and self.position == "horizontale":
+            turtle.ontimer(self.changer,100)
+            return
+        if gui.manuel_vertical_rouge and self.position == "verticale":
+            turtle.ontimer(self.changer,100)
+            return
+        if gui.manuel_vertical_orange and self.position == "verticale":
+            turtle.ontimer(self.changer,100)
+            return
+        if gui.manuel_horizontale_orange and self.position == "horizontale":
+            turtle.ontimer(self.changer,100)
+            return
+        if gui.manuel_horizontale_rouge and self.position == "horizontale":
+            turtle.ontimer(self.changer,100)
+            return
         if gui.simulation_reset:
+            turtle.ontimer(self.changer, 100)
+            return
+        if gui.simulation_stop:
             turtle.ontimer(self.changer, 100)
             return
         if self.mode_manuel:
@@ -92,7 +113,7 @@ class Feu:
                     else:
                         self.etat = "grey"
                     self.compteur = 500
-                    self.afficher()
+                    self.afficher(14.5)
                     turtle.update()
                     turtle.ontimer(self.changer, 100)
                     return
@@ -128,7 +149,7 @@ class Feu:
 
     def getetat(self):
         return self.etat
-    
+
     def reset(self):
         gui.simulation_reset=True
         self.etat=self.etat_initial
@@ -141,6 +162,7 @@ class Feu:
             self.afficher()
         turtle.update()
         gui.simulation_reset = False
+        gui.simulation_stop= False
 
 
 

@@ -100,7 +100,7 @@ class Voiture:
 
     def rouler(self):
       self.mobile=True
-    
+
     def reset(self):
         self.mobile=False
         self.x = self.x_initial
@@ -108,4 +108,5 @@ class Voiture:
         self.t.penup()
         self.t.goto(self.x, self.y)
         self.mobile = True
+        self.deplacer=8
         self.rouler()
