@@ -156,16 +156,19 @@ def reset():
 
 
 def scenario_normal():
+    voitures=[tableau[0],tableau[1],tableau[2],tableau[3],tableau[4],tableau[5],tableau[6],tableau[7],tableau[8],tableau[13],tableau[14]]
     global scenario_actuel
     scenario_actuel = "normal"
-    tableau[9].reset()
-    tableau[10].reset()
-    tableau[11].reset()
-    tableau[12].reset()
+    scen=scenarios.Scenario('normal')
+    scen.appliquer_au_feu(tableau[9])
+    scen.appliquer_au_feu(tableau[10])
+    scen.appliquer_au_feu(tableau[11])
+    scen.appliquer_au_feu(tableau[12])
+    scen.appliquer_au_voitures(voitures)
     afficher_infos()
 
 def scenario_pointe():
-    voitures=[tableau[0],tableau[1],tableau[2],tableau[3],tableau[4],tableau[5],tableau[6],tableau[7],tableau[8]]
+    voitures=[tableau[0],tableau[1],tableau[2],tableau[3],tableau[4],tableau[5],tableau[6],tableau[7],tableau[8],tableau[13],tableau[14]]
     global scenario_actuel
     scenario_actuel = "pointe"
     scen=scenarios.Scenario('pointe')
@@ -177,7 +180,7 @@ def scenario_pointe():
     afficher_infos()
 
 def scenario_nuit():
-    voitures=[tableau[0],tableau[1],tableau[2],tableau[3],tableau[4],tableau[5],tableau[6],tableau[7],tableau[8]]
+    voitures=[tableau[0],tableau[1],tableau[2],tableau[3],tableau[4],tableau[5],tableau[6],tableau[7],tableau[8],tableau[13],tableau[14]]
     global scenario_actuel
     scenario_actuel = "nuit"
     scen=scenarios.Scenario('nuit')
@@ -197,8 +200,15 @@ def scenario_nuit():
     afficher_infos()
 
 def scenario_manuel():
+    voitures=[tableau[0],tableau[1],tableau[2],tableau[3],tableau[4],tableau[5],tableau[6],tableau[7],tableau[8],tableau[13],tableau[14]]
     global scenario_actuel
     scenario_actuel = "manuel"
+    scen=scenarios.Scenario('manuel')
+    scen.appliquer_au_feu(tableau[9])
+    scen.appliquer_au_feu(tableau[10])
+    scen.appliquer_au_feu(tableau[11])
+    scen.appliquer_au_feu(tableau[12])
+    scen.appliquer_au_voitures(voitures)
     afficher_infos()
 
 

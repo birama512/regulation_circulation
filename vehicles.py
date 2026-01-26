@@ -1,5 +1,4 @@
 import turtle
-import gui
 turtle.tracer(0)
 class Voiture:
     def __init__(self,x,y,image,position,sens):
@@ -18,8 +17,6 @@ class Voiture:
 
     def deplacement(self):
         self.t.penup()
-        if gui.simulation_reset:
-            return
         if self.mobile:
             if self.position=="horizontale":
                 if self.sens=="droite":
@@ -70,7 +67,7 @@ class Voiture:
                     self.t.goto(self.x, self.y)
         else:
             if self.sens=="haut":
-                position_depart = self.y_initial
+                position_depart = self.y_initial 
                 if self.y > -95:
                     self.mobile = True
                 else:
@@ -99,7 +96,7 @@ class Voiture:
                     self.t.goto(self.x, self.y)
 
     def rouler(self):
-      self.mobile=True
+        self.mobile=True
 
     def reset(self):
         self.mobile=False
@@ -110,3 +107,13 @@ class Voiture:
         self.mobile = True
         self.deplacer=8
         self.rouler()
+
+    def afficher(self):
+        """Affiche la voiture"""
+        self.t.showturtle()
+        self.mobile = True
+
+    def cacher(self):
+        """Cache la voiture et la rend immobile"""
+        self.t.hideturtle()
+        self.mobile = False
