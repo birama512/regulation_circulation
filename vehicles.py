@@ -18,7 +18,7 @@ class Voiture:
 
     def deplacement(self):
         self.t.penup()
-        if gui.simulation_reset:
+        if gui.simulation_pause or gui.simulation_reset:
             return
         if self.mobile:
             if self.position=="horizontale":
@@ -28,7 +28,6 @@ class Voiture:
                 else:
                     self.x = self.x - self.deplacer
                     self.t.goto(self.x, self.y)
-
             else:
                 if self.sens=="haut":
                     self.y = self.y + self.deplacer
@@ -110,3 +109,9 @@ class Voiture:
         self.mobile = True
         self.deplacer=8
         self.rouler()
+    def afficher(self):
+        self.t.showturtle()
+        self.mobile = True
+    def cacher(self):
+        self.t.hideturtle()
+        self.mobile=False

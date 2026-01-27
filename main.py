@@ -21,6 +21,8 @@ screen.addshape("images/VV.gif")
 screen.addshape("images/VG.gif")
 screen.addshape("images/test.gif")
 screen.addshape("images/test1.gif")
+screen.addshape("images/test2.gif")
+screen.addshape("images/test3.gif")
 voiture1=Voiture(-450,-70,"images/voiturerenault.gif","horizontale","droite")
 voiture2=Voiture(-650,-70,"images/voiturerenault.gif","horizontale","droite")
 voiture3=Voiture(15,-350,"images/voiture4.gif","verticale","haut")
@@ -30,18 +32,21 @@ voiture6=Voiture(450,20,"images/VG.gif","horizontale","gauche")
 voiture7=Voiture(-70,250,"images/VV.gif","verticale","bas")
 voiture8=Voiture(600,20,"images/VG.gif","horizontale","gauche")
 voiture9=Voiture(-70,375,"images/VV.gif","verticale","bas")
-
 voiture10=Voiture(15,-680,"images/test.gif","verticale","haut")
 voiture11=Voiture(-70,500,"images/test1.gif","verticale","bas")
-gui.init(voiture1,voiture2,voiture3,voiture4,voiture5,voiture6,voiture7,voiture8,voiture9,feu1,feu2,feu3,feu4,voiture10,voiture11)
+voiture12=Voiture(-880,-70,"images/test2.gif","horizontale","droite")
+voiture13=Voiture(750,20,"images/test3.gif","horizontale","gauche")
+gui.init(voiture1,voiture2,voiture3,voiture4,voiture5,voiture6,voiture7,voiture8,voiture9,feu1,feu2,feu3,feu4,voiture10,voiture11,voiture12,voiture13)
 def fonction():
     if gui.simulation_active and not gui.simulation_pause:
         if feu4.getetat()=="rouge":
             voiture1.arreter()
             voiture2.arreter(voiture1)
+            voiture12.arreter(voiture2)
         else:
             voiture1.rouler()
             voiture2.rouler()
+            voiture12.rouler()
         if feu1.getetat()=="rouge":
             voiture3.arreter()
             voiture4.arreter(voiture3)
@@ -55,9 +60,11 @@ def fonction():
         if feu3.getetat()=="rouge":
             voiture6.arreter()
             voiture8.arreter(voiture6)
+            voiture13.arreter(voiture8)
         else:
             voiture6.rouler()
             voiture8.rouler()
+            voiture13.rouler()
         if feu2.getetat()=="rouge":
             voiture7.arreter()
             voiture9.arreter(voiture7)
@@ -77,19 +84,12 @@ def fonction():
         voiture9.deplacement()
         voiture10.deplacement()
         voiture11.deplacement()
-    elif gui.simulation_pause:
-        voiture1.mobile=False
-        voiture2.mobile=False
-        voiture3.mobile=False
-        voiture4.mobile=False
-        voiture5.mobile=False
-        voiture6.mobile=False
-        voiture7.mobile=False
-        voiture8.mobile=False
-        voiture9.mobile=False
+        voiture12.deplacement()
+        voiture13.deplacement()
     turtle.update()
     turtle.ontimer(fonction,50)
 fonction()
+gui.scenario_normal()
 B1 = gui.Bouton(-600, 275, "green", "Démarrer", "▶", 40,gui.play)
 B2 = gui.Bouton(-550, 290, "red", "Pause", "⏸", 22,gui.pause)
 B3 = gui.Bouton(-500, 290, "red", "Stop", "❌", 22,gui.stop)
