@@ -1,7 +1,7 @@
 from datetime import datetime
 from database import get_connection,insert_log
 
-def log_event(
+def log(
     type_action,
     action,
     etat_feu=None,

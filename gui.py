@@ -74,6 +74,7 @@ def ecrire_texte(position):
     t.write(message,font=("Arial", 17, "normal"))
 
 def play():
+    logger.log(type_action="bouton",action="demarrage de la simulation",scenario="Circulation normale")
     global simulation_active, simulation_pause,simulation_stop
     if simulation_stop:
         return
@@ -82,12 +83,15 @@ def play():
     afficher_infos()
 
 def pause():
+    logger.log(type_action="bouton",action="suspension de la simulation",scenario="Circulation normale")
     global simulation_pause,simulation_active
     simulation_pause = True
+    logger.log(type_action="evenement",action="pause")
     simulation_active= True
     afficher_infos()
 
 def stop():
+    logger.log(type_action="bouton",action="arret de la simulation",scenario="Circulation normale")
     global simulation_active,simulation_stop
     simulation_active = False
     simulation_stop=True
@@ -101,6 +105,7 @@ def init(*args):
     tableau=list(args)
 
 def reset():
+    logger.log(type_action="bouton",action="Reinitialisation de la simulation",scenario="Circulation normale")
     global simulation_reset,simulation_active,simulation_pause,manuel_vertical_rouge,manuel_horizontale_rouge
     global manuel_horizontale_orange,manuel_vertical_orange,manuel_vertical_vert,manuel_horizontale_vert,scenario_actuel
     simulation_reset=True
@@ -141,6 +146,7 @@ def reset():
 
 
 def scenario_normal():
+    logger.log(type_action="scenario",action="Démarrage de la simulation",scenario="Circulation normale")
     voitures=[tableau[0],tableau[1],tableau[2],tableau[3],tableau[5],tableau[6],tableau[7],tableau[8],tableau[13],tableau[14],tableau[15],tableau[16],tableau[4]]
     global scenario_actuel
     scenario_actuel = "normal"
@@ -157,6 +163,7 @@ def scenario_normal():
     afficher_infos()
 
 def scenario_pointe():
+    logger.log(type_action="scenario",action="Démarrage de la simulation",scenario="Circulation de pointe")
     voitures=[tableau[0],tableau[1],tableau[2],tableau[3],tableau[4],tableau[5],tableau[6],tableau[7],tableau[8],tableau[13],tableau[14],tableau[15],tableau[16]]
     global scenario_actuel
     scenario_actuel = "pointe"
@@ -169,6 +176,7 @@ def scenario_pointe():
     afficher_infos()
 
 def scenario_nuit():
+    logger.log(type_action="scenario",action="Démarrage de la simulation",scenario="Circulation de nuit",etat_feu="orange clignotant")
     voitures=[tableau[15],tableau[1],tableau[2],tableau[3],tableau[4],tableau[5],tableau[6],tableau[7],tableau[8],tableau[13],tableau[14],tableau[16],tableau[0]]
     global scenario_actuel
     scenario_actuel = "nuit"
@@ -197,6 +205,7 @@ def scenario_manuel():
 def feu_rouge_verticale():
     global manuel_vertical_rouge
     if scenario_actuel == "manuel":
+        logger.log(type_action="Feu",action="Feu rouge",etat_feu="rouge",scenario="Scenario manuel")
         manuel_vertical_rouge=True
         tableau[9].etat = "rouge"
         tableau[10].etat = "rouge"
@@ -207,6 +216,7 @@ def feu_rouge_verticale():
 def feu_rouge_horizontale():
     global manuel_horizontale_rouge
     if scenario_actuel == "manuel":
+        logger.log(type_action="Feu",action="Feu rouge",etat_feu="rouge",scenario="Scenario manuel")
         manuel_horizontale_rouge=True
         tableau[11].etat = "rouge"
         tableau[12].etat = "rouge"
@@ -217,6 +227,7 @@ def feu_rouge_horizontale():
 def feu_orange_verticale():
     global manuel_vertical_orange
     if scenario_actuel == "manuel":
+        logger.log(type_action="Feu",action="Feu orange",etat_feu="orange",scenario="Scenario manuel")
         manuel_vertical_orange=True
         tableau[9].etat = "orange"
         tableau[10].etat = "orange"
@@ -226,6 +237,7 @@ def feu_orange_verticale():
 def feu_orange_horizontale():
     global manuel_horizontale_orange
     if scenario_actuel == "manuel":
+        logger.log(type_action="Feu",action="Feu orange",etat_feu="orange",scenario="Scenario manuel")
         manuel_horizontale_orange=True
         tableau[11].etat = "orange"
         tableau[12].etat = "orange"
@@ -236,6 +248,7 @@ def feu_orange_horizontale():
 def feu_vert_verticale():
     global manuel_vertical_vert
     if scenario_actuel == "manuel":
+        logger.log(type_action="Feu",action="Feu vert",etat_feu="vert",scenario="Scenario manuel")
         manuel_vertical_vert=True
         tableau[9].etat = "vert"
         tableau[10].etat = "vert"
@@ -253,6 +266,7 @@ def feu_vert_verticale():
 def feu_vert_horizontale():
     global manuel_horizontale_vert
     if scenario_actuel == "manuel":
+        logger.log(type_action="Feu",action="Feu vert",etat_feu="vert",scenario="Scenario manuel")
         manuel_horizontale_vert=True
         tableau[11].etat = "vert"
         tableau[12].etat = "vert"

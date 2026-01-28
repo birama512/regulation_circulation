@@ -3,15 +3,8 @@ from vehicles import Voiture
 from turtle_scene import route_complete
 import traffic_light
 import gui
-from logger import log_event
-from database import create_table,display_logs
+from database import create_table
 create_table()
-log_event(
-    type_action="scenario",
-    action="Démarrage de la simulation",
-    scenario="Circulation normale"
-)
-display_logs()
 turtle.tracer(0)
 screen = turtle.Screen()
 screen.setup(1.0, 1.0)
@@ -118,5 +111,11 @@ gui.ecrire_texte("horizontale")
 B12 = gui.Bouton(-490, 120, "red", "feu_rouge","🔴",22,gui.feu_rouge_horizontale)
 B13= gui.Bouton(-440, 120, "orange", "feu_orange","🟠",22,gui.feu_orange_horizontale)
 B14= gui.Bouton(-390, 120, "green", "feu_vert","🟢",22,gui.feu_vert_horizontale)
+def quitter():
+    from database import afficher_logs
+    afficher_logs(50)
+    turtle.bye()
+screen.listen()
+screen.onkey(quitter,"Escape")
 turtle.update()
 turtle.done()
