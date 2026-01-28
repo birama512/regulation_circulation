@@ -1,5 +1,5 @@
 from datetime import datetime
-from database import get_connection
+from database import get_connection,insert_log
 
 def log_event(
     type_action,
@@ -11,27 +11,6 @@ def log_event(
     y=None,
     vitesse=None
 ):
-    conn = get_connection()
-    cursor = conn.cursor()
+    timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    insert_log(timestamp,type_action,action,etat_feu,scenario,id_voiture,x,y,vitesse)
 
-    cursor.execute("""
-    INSERT INTO logs (
-        timestamp, type_action, action,
-        etat_feu, scenario, id_voiture,
-        position_x, position_y, vitesse
-    )
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-    """, (
-        datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-        type_action,
-        action,
-        etat_feu,
-        scenario,
-        id_voiture,
-        x,
-        y,
-        vitesse
-    ))
-
-    conn.commit()
-    conn.close()

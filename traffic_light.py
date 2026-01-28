@@ -102,7 +102,10 @@ class Feu:
         if not gui.simulation_active:
             return
         if gui.simulation_active and gui.simulation_pause:
-            turtle.ontimer(self.changer, 100)
+            turtle.ontimer(self.changer, 200)
+            return
+        if gui.simulation_reset or gui.simulation_stop:
+            turtle.ontimer(self.changer, 200)
             return
         self.compteur -= 100
         if self.compteur <= 0:

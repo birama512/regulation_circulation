@@ -1,5 +1,6 @@
 import turtle
 import scenarios
+import logger
 screen = turtle.Screen()
 turtle.tracer(0)
 screen.setup(600, 400)
@@ -44,41 +45,20 @@ class Bouton:
         self.t.color(self.couleur)
         self.t.write(self.symbole, font=("Arial", self.taille, "bold"))
 
-    def afficher(self):
-        info.clear()
-        info.goto(self.x, self.y - 20)
-        info.color(self.couleur)
-        info.write(self.msg, font=("Arial", 14, "normal"))
-
 def click(x,y):
     for b in boutons:
         if b.x < x < b.x + b.largeur and b.y < y < b.y + b.hauteur:
             b.action()
             screen.update()
 
-def check_hover():
-        x, y = screen.cv.winfo_pointerx(), screen.cv.winfo_pointery()
-        sx, sy = screen.cv.winfo_rootx(), screen.cv.winfo_rooty()
-        mx = x - sx - screen.window_width() // 2
-        my = screen.window_height() // 2 - (y - sy)
-        info.clear()
-        for b in boutons:
-            if (b.x < mx < b.x + b.largeur and b.y < my < b.y + b.hauteur):
-                b.afficher()
-        screen.ontimer(check_hover, 100)
-
 screen.onclick(click)
-check_hover()
+
 
 def afficher_infos():
     info.clear()
-    info.goto(-420, 250)
+    info.goto(-350, 300)
     info.write(f"Scénario : {scenario_actuel.upper()}",
                font=("Arial", 14, "bold"))
-    info.goto(-420, 220)
-    if feu_actuel:
-        info.write(f"Feu : {feu_actuel.getetat().upper()}",
-                   font=("Arial", 14, "bold"))
 
 def ecrire_texte(position):
     t=turtle.Turtle()

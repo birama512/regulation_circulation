@@ -37,7 +37,7 @@ class Voiture:
                     self.t.goto(self.x, self.y)
 
 
-    def arreter(self,voiture_devant=None,espacement=160):
+    def arreter(self,voiture_devant=None,espacement=180):
         if self.position=="horizontale":
             if self.sens=="droite":
                 position_depart = self.x_initial
@@ -70,29 +70,33 @@ class Voiture:
         else:
             if self.sens=="haut":
                 position_depart = self.y_initial
-                if self.y > -95:
-                    self.mobile = True
-                else:
-                    if -190 - self.y <= 0:
-                        self.mobile = False
                 if voiture_devant:
                     distance = voiture_devant.y - self.y
-                    if 0 < distance < espacement:
+                    if 0 < distance < espacement-50:
                         self.mobile = False
+                    else:
+                        self.mobile=True
+                if -200 <= self.y <=-162:
+                    self.mobile = False
+                else:
+                    if  self.y>-162:
+                        self.mobile = True
                 if self.y > 300:
                     self.y = position_depart
                     self.t.goto(self.x, self.y)
             else:
                 position_depart = self.y_initial
-                if self.y > 130:
-                    self.mobile = True
-                else:
-                    if 95 - self.y >= -300:
-                        self.mobile = False
                 if voiture_devant:
-                    distance = voiture_devant.y - self.y - 35
-                    if 0 > distance > -espacement:
+                    distance = self.y - voiture_devant.y
+                    if distance < espacement-50:
                         self.mobile = False
+                    else:
+                        self.mobile=True
+                if 82 <= self.y<= 140:
+                    self.mobile = False
+                else:
+                    if self.y < 52:
+                        self.mobile = True
                 if self.y < -300:
                     self.y = position_depart
                     self.t.goto(self.x, self.y)

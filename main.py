@@ -3,6 +3,15 @@ from vehicles import Voiture
 from turtle_scene import route_complete
 import traffic_light
 import gui
+from logger import log_event
+from database import create_table,display_logs
+create_table()
+log_event(
+    type_action="scenario",
+    action="Démarrage de la simulation",
+    scenario="Circulation normale"
+)
+display_logs()
 turtle.tracer(0)
 screen = turtle.Screen()
 screen.setup(1.0, 1.0)
@@ -87,6 +96,9 @@ def fonction():
         voiture12.deplacement()
         voiture13.deplacement()
     turtle.update()
+    if gui.simulation_pause or gui.simulation_stop or gui.simulation_reset:
+        turtle.ontimer(fonction, 50)
+        return
     turtle.ontimer(fonction,50)
 fonction()
 gui.scenario_normal()
