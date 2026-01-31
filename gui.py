@@ -116,20 +116,21 @@ def reset():
     tableau[0].reset()
     tableau[1].reset()
     tableau[2].reset()
+    tableau[2].deplacer=8
     tableau[3].reset()
+    tableau[3].deplacer=8
     tableau[4].reset()
     tableau[5].reset()
     tableau[6].reset()
+    tableau[6].deplacer=8
     tableau[7].reset()
     tableau[8].reset()
     tableau[9].reset()
     tableau[10].reset()
     tableau[11].reset()
     tableau[12].reset()
-    tableau[13].reset()
     tableau[14].reset()
     tableau[15].reset()
-    tableau[16].reset()
     simulation_reset=False
     simulation_active = True
     manuel_horizontale_rouge=False
@@ -147,7 +148,7 @@ def reset():
 
 def scenario_normal():
     logger.log(type_action="scenario",action="Démarrage de la simulation",scenario="Circulation normale")
-    voitures=[tableau[0],tableau[1],tableau[2],tableau[3],tableau[5],tableau[6],tableau[7],tableau[8],tableau[13],tableau[14],tableau[15],tableau[16],tableau[4]]
+    voitures=[tableau[0],tableau[1],tableau[2],tableau[3],tableau[5],tableau[6],tableau[7],tableau[8],tableau[13],tableau[14],tableau[15],tableau[4]]
     global scenario_actuel
     scenario_actuel = "normal"
     tableau[9].reset()
@@ -164,7 +165,7 @@ def scenario_normal():
 
 def scenario_pointe():
     logger.log(type_action="scenario",action="Démarrage de la simulation",scenario="Circulation de pointe")
-    voitures=[tableau[0],tableau[1],tableau[2],tableau[3],tableau[4],tableau[5],tableau[6],tableau[7],tableau[8],tableau[13],tableau[14],tableau[15],tableau[16]]
+    voitures=[tableau[0],tableau[1],tableau[2],tableau[3],tableau[4],tableau[5],tableau[6],tableau[7],tableau[8],tableau[14],tableau[15],tableau[13]]
     global scenario_actuel
     scenario_actuel = "pointe"
     scen=scenarios.Scenario('pointe')
@@ -177,7 +178,7 @@ def scenario_pointe():
 
 def scenario_nuit():
     logger.log(type_action="scenario",action="Démarrage de la simulation",scenario="Circulation de nuit",etat_feu="orange clignotant")
-    voitures=[tableau[15],tableau[1],tableau[2],tableau[3],tableau[4],tableau[5],tableau[6],tableau[7],tableau[8],tableau[13],tableau[14],tableau[16],tableau[0]]
+    voitures=[tableau[1],tableau[2],tableau[3],tableau[15],tableau[4],tableau[5],tableau[6],tableau[7],tableau[8],tableau[13],tableau[14],tableau[0]]
     global scenario_actuel
     scenario_actuel = "nuit"
     scen=scenarios.Scenario('nuit')
@@ -277,6 +278,5 @@ def feu_vert_horizontale():
         tableau[5].rouler()
         tableau[7].rouler()
         tableau[15].rouler()
-        tableau[16].rouler()
         afficher_infos()
 

@@ -40,7 +40,6 @@ class Voiture:
     def arreter(self,voiture_devant=None,espacement=180):
         if self.position=="horizontale":
             if self.sens=="droite":
-                position_depart = self.x_initial
                 if self.x > -95:
                     self.mobile = True
                 else:
@@ -50,11 +49,7 @@ class Voiture:
                     distance = voiture_devant.x - self.x
                     if 0 < distance  < espacement:
                          self.mobile = False
-                if self.x > 700:
-                    self.x = position_depart
-                    self.t.goto(self.x, self.y)
             else:
-                position_depart = self.x_initial
                 if self.x < 95:
                     self.mobile = True
                 else:
@@ -64,12 +59,8 @@ class Voiture:
                     distance = voiture_devant.x - self.x -50
                     if 0 > distance > -espacement:
                         self.mobile = False
-                if self.x < -700:
-                    self.x = position_depart
-                    self.t.goto(self.x, self.y)
         else:
             if self.sens=="haut":
-                position_depart = self.y_initial
                 if voiture_devant:
                     distance = voiture_devant.y - self.y
                     if 0 < distance < espacement-50:
@@ -81,11 +72,7 @@ class Voiture:
                 else:
                     if  self.y>-162:
                         self.mobile = True
-                if self.y > 300:
-                    self.y = position_depart
-                    self.t.goto(self.x, self.y)
             else:
-                position_depart = self.y_initial
                 if voiture_devant:
                     distance = self.y - voiture_devant.y
                     if distance < espacement-50:
@@ -97,9 +84,38 @@ class Voiture:
                 else:
                     if self.y < 52:
                         self.mobile = True
-                if self.y < -300:
-                    self.y = position_depart
+
+    def recreer_voiture(self):
+        if self.position=="horizontale":
+            position_depart = self.x_initial
+            if self.sens=="droite":
+                if self.x > 700:
+                    self.x = position_depart-240
+                    if gui.scenario_actuel=="pointe":
+                        self.x=self.x-100
                     self.t.goto(self.x, self.y)
+            else:
+                if self.x < -700:
+                    self.x = position_depart+240
+                    if gui.scenario_actuel=="pointe":
+                        self.x=self.x+100
+                    self.t.goto(self.x, self.y)
+
+        else:
+            position_depart = self.y_initial
+            if self.sens=="haut":
+                if self.y > 400:
+                    self.y = position_depart
+                    if gui.scenario_actuel=="pointe":
+                        self.y=self.y-300
+                    self.t.goto(self.x, self.y)
+            else:
+                if self.y < -300:
+                    self.y = position_depart+75
+                    if gui.scenario_actuel=="pointe":
+                        self.y=self.y+100
+                    self.t.goto(self.x, self.y)
+
 
     def rouler(self):
       self.mobile=True
@@ -111,7 +127,7 @@ class Voiture:
         self.t.penup()
         self.t.goto(self.x, self.y)
         self.mobile = True
-        self.deplacer=8
+        self.deplacer=7
         self.rouler()
     def afficher(self):
         self.t.showturtle()

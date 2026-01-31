@@ -1,7 +1,7 @@
 class Scenario:
     def __init__(self,nom):
         self.nom=nom
-        self.vitesse_voiture = 8
+        self.vitesse_voiture = 7
         self.mode_manuel=False
         self.orange_clignotant =False
         self.durees_feu={"vert":10000,"orange":4000,"rouge":14000}
@@ -14,12 +14,12 @@ class Scenario:
         elif self.nom=="pointe":
             self.vitesse_voiture=5
             self.durees_feu={"vert":15000,"orange":2000,"rouge":17000}
-            self.nombre_voiture=13
+            self.nombre_voiture=11
         elif self.nom=="nuit":
             self.orange_clignotant=True
             self.vitesse_voiture=5
             self.durees_feu={"vert":10000,"orange":4000,"rouge":14000}
-            self.nombre_voiture=4
+            self.nombre_voiture=3
         elif self.nom=="manuel":
             self.mode_manuel=True
     def appliquer_au_feu(self,feu):
