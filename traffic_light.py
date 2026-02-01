@@ -137,7 +137,7 @@ class Feu:
                     self.compteur = 500
                     self.afficher()
                     turtle.update()
-                    turtle.ontimer(self.changer, 100)
+                    turtle.ontimer(self.changer, 200)
                     return
                 if self.etat == "rouge":
                     self.etat = "vert"

@@ -90,13 +90,13 @@ class Voiture:
             position_depart = self.x_initial
             if self.sens=="droite":
                 if self.x > 700:
-                    self.x = position_depart-240
+                    self.x = position_depart-280
                     if gui.scenario_actuel=="pointe":
                         self.x=self.x-100
                     self.t.goto(self.x, self.y)
             else:
                 if self.x < -700:
-                    self.x = position_depart+240
+                    self.x = position_depart+280
                     if gui.scenario_actuel=="pointe":
                         self.x=self.x+100
                     self.t.goto(self.x, self.y)
